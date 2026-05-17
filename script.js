@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   GAMEHUB — script.js
+   OVERCRACK — script.js
    ═══════════════════════════════════════════════ */
 
 /* ══════════════════════════════════════════════════════════
@@ -10,7 +10,7 @@
 */
 const JEU_DU_SOIR = {
   title:    "",   // ← Nom du jeu ce soir
-  download: "",                // ← Lien de téléchargement
+  download: "",   // ← Lien de téléchargement
 };
 /* ════════════════════════════════════════════════════════ */
 
@@ -20,192 +20,213 @@ const JEU_DU_SOIR = {
    ══════════════════════════════════════════════════════════
 
    Champs :
-     title    : Nom affiché sur la tuile au hover
-     img      : Chemin ou URL de l'image  (ex: "images/mkwii.jpg")
-     fallback : Emoji de secours si l'image ne charge pas
-     color    : Couleur de fond si pas d'image  (ex: "#1a0035")
-     download : Lien de téléchargement  (ex: "https://…/jeu.zip")
+     title      : Nom affiché sur la tuile au hover
+     img        : Chemin ou URL de l'image  (ex: "images/mkwii.jpg")
+     fallback   : Emoji de secours si l'image ne charge pas
+     color      : Couleur de fond si pas d'image  (ex: "#1a0035")
+     download   : Lien de téléchargement  (ex: "https://…/jeu.zip")
+     maxPlayers : Nombre de joueurs maximum ← NOUVEAU
 
-   Pour ajouter une PAGE supplémentaire : ajoute juste
-   des jeux, ils seront répartis automatiquement (12 par page).
+   ⚠️  Vérifie et ajuste maxPlayers selon le vrai max de chaque jeu !
 */
 const GAMES = [
 
   /* ── PAGE 1 ─────────────────────────────────────────── */
   {
-    title:    "Pummel Party",
-    img:      "images/pummelparty.png",
-    fallback: "",
-    color:    "#1a0035",
-    download: "https://mega.nz/folder/YydAmLjC#BB46xByI6KnLzaXqFXYfiQ",
+    title:      "Pummel Party",
+    img:        "images/pummelparty.png",
+    fallback:   "",
+    color:      "#1a0035",
+    download:   "https://mega.nz/folder/YydAmLjC#BB46xByI6KnLzaXqFXYfiQ",
+    maxPlayers: 8,
   },
   {
-    title:    "Lethal Company",
-    img:      "images/lethalcompany.png",
-    fallback: "",
-    color:    "#1e0808",
-    download: "https://mega.nz/folder/47l3XCBQ#hxjPxWZohD3J_fIWP6Jrkg",
+    title:      "Lethal Company",
+    img:        "images/lethalcompany.png",
+    fallback:   "",
+    color:      "#1e0808",
+    download:   "https://mega.nz/folder/47l3XCBQ#hxjPxWZohD3J_fIWP6Jrkg",
+    maxPlayers: 8,
   },
   {
-    title:    "YapYap",
-    img:      "images/yapyap.png",
-    fallback: "",
-    color:    "#c02000",
-    download: "https://mega.nz/folder/BJh3TQoY#eDHEEx1LNJ4-nmVnJw7sWw",
+    title:      "YapYap",
+    img:        "images/yapyap.png",
+    fallback:   "",
+    color:      "#c02000",
+    download:   "https://mega.nz/folder/BJh3TQoY#eDHEEx1LNJ4-nmVnJw7sWw",
+    maxPlayers: 4,
   },
   {
-    title:    "Palword",
-    img:      "images/palword.png",
-    fallback: "",
-    color:    "#003c6e",
-    download: "https://gofile.io/d/wa9RdD",
+    title:      "Palword",
+    img:        "images/palword.png",
+    fallback:   "",
+    color:      "#003c6e",
+    download:   "https://gofile.io/d/wa9RdD",
+    maxPlayers: 4,
   },
   {
-    title:    "Super Battle Golf",
-    img:      "images/superbattlegolf.jpg",
-    fallback: "",
-    color:    "#00426e",
-    download: "https://mega.nz/folder/RQxBGTBC#rY7HT9U8JAvgrvSiS5wOCQ",
+    title:      "Super Battle Golf",
+    img:        "images/superbattlegolf.jpg",
+    fallback:   "",
+    color:      "#00426e",
+    download:   "https://mega.nz/folder/RQxBGTBC#rY7HT9U8JAvgrvSiS5wOCQ",
+    maxPlayers: 8,
   },
   {
-    title:    "Hytale",
-    img:      "images/hytale.png",
-    fallback: "",
-    color:    "#6e0058",
-    download: "https://mega.nz/folder/1SdGSLRK#s77hZlI8ILoE6E6--kuUaA",
+    title:      "Hytale",
+    img:        "images/hytale.png",
+    fallback:   "",
+    color:      "#6e0058",
+    download:   "https://mega.nz/folder/1SdGSLRK#s77hZlI8ILoE6E6--kuUaA",
+    maxPlayers: 8,
   },
   {
-    title:    "CloverPit",
-    img:      "images/cloverpit.png",
-    fallback: "",
-    color:    "#05053a",
-    download: "https://mega.nz/folder/ZcBBlSbS#J-ZMhAuaaa1YMSQ0cbqC4A",
-  },
-
-  {
-    title:    "Mimesis",
-    img:      "images/mimesis.png",
-    fallback: "",
-    color:    "#08082a",
-    download: "https://mega.nz/folder/pABinYoK#nPfY3dSs-NAjHhajxnUK-g",
-  },
-
-  {
-    title:    "Don't Scream Together",
-    img:      "images/dontscreamtogether.png",
-    fallback: "",
-    color:    "#0a1a0a",
-    download: "https://gofile.io/d/0vyanv",
-  },
-
-  {
-    title:    "Lockdown Protocol",
-    img:      "images/lockdownprotocol.png",
-    fallback: "",
-    color:    "#0a1505",
-    download: "https://mega.nz/folder/Na1CnCQI#vMfk4q0vEH6Hf6T4O_tD7w",
+    title:      "CloverPit",
+    img:        "images/cloverpit.png",
+    fallback:   "",
+    color:      "#05053a",
+    download:   "https://mega.nz/folder/ZcBBlSbS#J-ZMhAuaaa1YMSQ0cbqC4A",
+    maxPlayers: 1,
   },
   {
-    title:    "RV There Yet?",
-    img:      "images/rvthereyet.png",
-    fallback: "",
-    color:    "#0a0018",
-    download: "https://mega.nz/folder/kABmkA5K#W9msZRPDDfsY4hw2qzz_Wg",
+    title:      "Mimesis",
+    img:        "images/mimesis.png",
+    fallback:   "",
+    color:      "#08082a",
+    download:   "https://mega.nz/folder/pABinYoK#nPfY3dSs-NAjHhajxnUK-g",
+    maxPlayers: 4,
   },
   {
-    title:    "Dale and Dawson Stationery",
-    img:      "images/daleanddawsonstationery.jpg",
-    fallback: "",
-    color:    "#0d0d05",
-    download: "https://mega.nz/folder/9WQHhJjA#6vYiuUYk5dF7Z_rZ08ZjBA",
+    title:      "Don't Scream Together",
+    img:        "images/dontscreamtogether.png",
+    fallback:   "",
+    color:      "#0a1a0a",
+    download:   "https://gofile.io/d/0vyanv",
+    maxPlayers: 4,
+  },
+  {
+    title:      "Lockdown Protocol",
+    img:        "images/lockdownprotocol.png",
+    fallback:   "",
+    color:      "#0a1505",
+    download:   "https://mega.nz/folder/Na1CnCQI#vMfk4q0vEH6Hf6T4O_tD7w",
+    maxPlayers: 8,
+  },
+  {
+    title:      "RV There Yet?",
+    img:        "images/rvthereyet.png",
+    fallback:   "",
+    color:      "#0a0018",
+    download:   "https://mega.nz/folder/kABmkA5K#W9msZRPDDfsY4hw2qzz_Wg",
+    maxPlayers: 4,
+  },
+  {
+    title:      "Dale and Dawson Stationery",
+    img:        "images/daleanddawsonstationery.jpg",
+    fallback:   "",
+    color:      "#0d0d05",
+    download:   "https://mega.nz/folder/9WQHhJjA#6vYiuUYk5dF7Z_rZ08ZjBA",
+    maxPlayers: 18,
   },
 
   /* ── PAGE 2 ─────────────────────────────────────────── */
 
   {
-    title:    "R.E.P.O",
-    img:      "images/repo.png",
-    fallback: "",
-    color:    "#1a0030",
-    download: "https://mega.nz/folder/aq5xlCbC#ObLKyVSETnPEDIggruY4jA",
+    title:      "R.E.P.O",
+    img:        "images/repo.png",
+    fallback:   "",
+    color:      "#1a0030",
+    download:   "https://mega.nz/folder/aq5xlCbC#ObLKyVSETnPEDIggruY4jA",
+    maxPlayers: 4,
   },
   {
-    title:    "Keep Gambling",
-    img:      "images/keepgambling.jpg",
-    fallback: "",
-    color:    "#1a0900",
-    download: "https://drive.google.com/file/d/10BAxsqwGHhG3T70rSyzlSFJFKI6TYzmr/view?usp=drive_link",
+    title:      "Keep Gambling",
+    img:        "images/keepgambling.jpg",
+    fallback:   "",
+    color:      "#1a0900",
+    download:   "https://drive.google.com/file/d/10BAxsqwGHhG3T70rSyzlSFJFKI6TYzmr/view?usp=drive_link",
+    maxPlayers: 4,
   },
   {
-    title:    "Gladio Mori",
-    img:      "images/gladiomori.jpg",
-    fallback: "",
-    color:    "#3d0038",
-    download: "https://drive.google.com/file/d/1zItYYlS510QIptsSM5s75bTNb8xR725D/view?usp=drive_link",
+    title:      "Gladio Mori",
+    img:        "images/gladiomori.jpg",
+    fallback:   "",
+    color:      "#3d0038",
+    download:   "https://drive.google.com/file/d/1zItYYlS510QIptsSM5s75bTNb8xR725D/view?usp=drive_link",
+    maxPlayers: 4,
   },
   {
-    title:    "DOOM Eternal",
-    img:      "images/doometernal.jpg",
-    fallback: "",
-    color:    "#2d0028",
-    download: "https://gofile.io/d/gNXsoa",
+    title:      "DOOM Eternal",
+    img:        "images/doometernal.jpg",
+    fallback:   "",
+    color:      "#2d0028",
+    download:   "https://gofile.io/d/gNXsoa",
+    maxPlayers: 1,
   },
   {
-    title:    "DOOM + DOOM II",
-    img:      "images/doom.png",
-    fallback: "",
-    color:    "#1a1020",
-    download: "https://drive.google.com/file/d/1z2FnUVcTSQJE2wGk6x4Oj-cco1_PZL5F/view?usp=drive_link",
+    title:      "DOOM + DOOM II",
+    img:        "images/doom.png",
+    fallback:   "",
+    color:      "#1a1020",
+    download:   "https://drive.google.com/file/d/1z2FnUVcTSQJE2wGk6x4Oj-cco1_PZL5F/view?usp=drive_link",
+    maxPlayers: 1,
   },
   {
-    title:    "Terraria",
-    img:      "images/terraria.png",
-    fallback: "",
-    color:    "#1a0a20",
-    download: "https://mega.nz/folder/pqh2QbhS#w5Fr4vEp1OyMLOo-fgBVIQ",
+    title:      "Terraria",
+    img:        "images/terraria.png",
+    fallback:   "",
+    color:      "#1a0a20",
+    download:   "https://mega.nz/folder/pqh2QbhS#w5Fr4vEp1OyMLOo-fgBVIQ",
+    maxPlayers: 8,
   },
   {
-    title:    "Side Effect",
-    img:      "images/sideeffect.png",
-    fallback: "",
-    color:    "#001a30",
-    download: "https://drive.google.com/file/d/1nvACBdRba3eyFq3XcToeayFSvfy-7Qag/view?usp=drive_link",
-  },
- /*
-  {
-    title:    "Sonic Unleashed",
-    img:      "images/sonicunleashed.jpg",
-    fallback: "",
-    color:    "#000a1a",
-    download: "#",
+    title:      "Side Effect",
+    img:        "images/sideeffect.png",
+    fallback:   "",
+    color:      "#001a30",
+    download:   "https://drive.google.com/file/d/1nvACBdRba3eyFq3XcToeayFSvfy-7Qag/view?usp=drive_link",
+    maxPlayers: 4,
   },
   {
-    title:    "Rayman Origins",
-    img:      "images/rayman.jpg",
-    fallback: "🌿",
-    color:    "#001508",
-    download: "#",
+    title:      "Gamble With Your Friends",
+    img:        "images/GambleWithYourFriends.png",
+    fallback:   "",
+    color:      "#000a1a",
+    download:   "https://drive.google.com/file/d/1I7vTcBUgpIuNmjKQ-Hr9CtGybU9qAVS8/view?usp=drive_link",
+    maxPlayers: 6,
+  },
+   /*
+  {
+    title:      "Rayman Origins",
+    img:        "images/rayman.jpg",
+    fallback:   "🌿",
+    color:      "#001508",
+    download:   "#",
+    maxPlayers: 4,
   },
   {
-    title:    "Pikmin 2",
-    img:      "images/pikmin2.jpg",
-    fallback: "🌼",
-    color:    "#0a1800",
-    download: "#",
+    title:      "Pikmin 2",
+    img:        "images/pikmin2.jpg",
+    fallback:   "🌼",
+    color:      "#0a1800",
+    download:   "#",
+    maxPlayers: 2,
   },
   {
-    title:    "The Last Story",
-    img:      "images/laststory.jpg",
-    fallback: "📖",
-    color:    "#00101a",
-    download: "#",
+    title:      "The Last Story",
+    img:        "images/laststory.jpg",
+    fallback:   "📖",
+    color:      "#00101a",
+    download:   "#",
+    maxPlayers: 6,
   },
   {
-    title:    "Pandora's Tower",
-    img:      "images/pandora.jpg",
-    fallback: "🗼",
-    color:    "#1a0a00",
-    download: "#",
+    title:      "Pandora's Tower",
+    img:        "images/pandora.jpg",
+    fallback:   "🗼",
+    color:      "#1a0a00",
+    download:   "#",
+    maxPlayers: 1,
   },
   */
 
@@ -266,6 +287,12 @@ function makeCover(game) {
     </div>`;
 }
 
+function playersBadge(game) {
+  const n = game.maxPlayers || 1;
+  const label = n >= 8 ? `👥 ${n}+` : (n === 1 ? '👤 Solo' : `👥 ${n}`);
+  return `<div class="tile-players">${label}</div>`;
+}
+
 const track      = document.getElementById('pagesTrack');
 const dotsEl     = document.getElementById('pageDots');
 const totalPages = Math.ceil(GAMES.length / PER_PAGE);
@@ -276,13 +303,12 @@ for (let p = 0; p < totalPages; p++) {
   const slice = GAMES.slice(p * PER_PAGE, (p + 1) * PER_PAGE);
 
   slice.forEach((g, i) => {
-    const a = document.createElement('a');
-    a.className = 'tile';
-    a.href      = g.download || '#';
-    a.style.animationDelay = (i * 40) + 'ms';
-    if (g.download && g.download !== '#') a.setAttribute('download', '');
-    a.innerHTML = `${makeCover(g)}<div class="tile-name">${g.title}</div>`;
-    page.appendChild(a);
+    const div = document.createElement('div');
+    div.className = 'tile';
+    div.style.animationDelay = (i * 40) + 'ms';
+    div.innerHTML = `${makeCover(g)}${playersBadge(g)}<div class="tile-name">${g.title}</div>`;
+    div.addEventListener('click', () => openGameModal(g));
+    page.appendChild(div);
   });
 
   // Fill empty slots on last page
@@ -318,7 +344,6 @@ function goTo(p) {
   navL.disabled = p === 0;
   navR.disabled = p === totalPages - 1;
 
-  // Re-trigger tile animations
   const tiles = track.querySelectorAll('.page')[p]
     .querySelectorAll('.tile:not(.tile-empty)');
   tiles.forEach((t, i) => {
@@ -335,19 +360,76 @@ navR.addEventListener('click', () => { if (currentPage < totalPages - 1) goTo(cu
 document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft'  && currentPage > 0)            goTo(currentPage - 1);
   if (e.key === 'ArrowRight' && currentPage < totalPages-1) goTo(currentPage + 1);
-  if (e.key === 'Escape') closeSearch();
+  if (e.key === 'Escape') { closeSearch(); closeRandom(); closeGameModal(); }
 });
 
-document.getElementById('wiiBtn').addEventListener('click', () => goTo(0));
+/* ─── RANDOM OVERLAY ───────────────────────────────────── */
+const randomOverlay  = document.getElementById('randomOverlay');
+const playerSlider   = document.getElementById('playerSlider');
+const playerCountEl  = document.getElementById('playerCount');
+const randomResultEl = document.getElementById('randomResult');
+
+function openRandom() {
+  randomOverlay.classList.add('open');
+  randomResultEl.innerHTML = '';
+  updateSliderTrack();
+}
+function closeRandom() {
+  randomOverlay.classList.remove('open');
+}
+
+document.getElementById('wiiBtn').addEventListener('click', openRandom);
+document.getElementById('closeRandom').addEventListener('click', closeRandom);
+randomOverlay.addEventListener('click', e => { if (e.target === randomOverlay) closeRandom(); });
+
+function updateSliderTrack() {
+  const v   = parseInt(playerSlider.value);
+  const pct = (v / 8) * 100;
+  playerSlider.style.setProperty('--pct', pct);
+  playerCountEl.textContent = v === 0 ? 'Tous' : (v >= 8 ? '8+' : `${v}+`);
+}
+
+playerSlider.addEventListener('input', () => {
+  updateSliderTrack();
+  randomResultEl.innerHTML = '';
+});
+
+document.getElementById('randomLaunch').addEventListener('click', () => {
+  const minPlayers = parseInt(playerSlider.value);
+  const pool = GAMES.filter(g =>
+    minPlayers === 0 || ((g.maxPlayers || 1) >= minPlayers)
+  );
+
+  if (!pool.length) {
+    randomResultEl.innerHTML = '<div class="random-empty">Aucun jeu pour ce nombre 😢<br>Essaie un filtre plus bas !</div>';
+    return;
+  }
+
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const n    = pick.maxPlayers || 1;
+  const playersLabel = n >= 8 ? `👥 ${n}+ joueurs max` : (n === 1 ? '👤 Solo' : `👥 ${n} joueurs max`);
+
+  randomResultEl.innerHTML = `
+    <div class="random-card">
+      ${makeCover(pick)}
+      <div class="random-card-info">
+        <div class="random-card-title">${pick.title}</div>
+        <div class="random-card-players">${playersLabel}</div>
+        ${pick.download && pick.download !== '#'
+          ? `<a class="random-card-dl" href="${pick.download}" target="_blank">⬇ Télécharger</a>`
+          : '<span class="random-card-nodl">Pas de lien dispo</span>'}
+      </div>
+    </div>`;
+});
 
 /* ─── BUBBLES ──────────────────────────────────────────── */
 (function spawnBubbles() {
   const wrap = document.getElementById('bubbles');
   const colors = [
-    'rgba(125,57,235,.35)',
-    'rgba(198,255,51,.2)',
-    'rgba(125,57,235,.15)',
-    'rgba(255,255,255,.08)',
+    'rgba(255,45,85,.3)',
+    'rgba(0,229,192,.2)',
+    'rgba(255,45,85,.12)',
+    'rgba(255,255,255,.07)',
   ];
   const sizes     = [10, 16, 24, 32, 42, 58];
   const durations = [10, 14, 18, 22, 26];
@@ -370,10 +452,57 @@ document.getElementById('wiiBtn').addEventListener('click', () => goTo(0));
   }
 })();
 
+/* ─── GAME MODAL ────────────────────────────────────────── */
+const gameModal    = document.getElementById('gameModal');
+const gameModalBox = document.getElementById('gameModalBox');
+
+function openGameModal(g) {
+  const n = g.maxPlayers || 1;
+  const playersLabel = n >= 8 ? `👥 ${n}+ joueurs max` : (n === 1 ? '👤 Solo' : `👥 ${n} joueurs max`);
+  const coverHtml = g.img
+    ? `<img src="${g.img}" alt="${g.title}"
+         onerror="this.parentElement.innerHTML='<div class=\\'gm-cover-fallback\\'
+           style=\\'background:${g.color||'#111'};\\'>${g.fallback||'🎮'}</div>'">`
+    : `<div class="gm-cover-fallback" style="background:${g.color||'#111'};">${g.fallback||'🎮'}</div>`;
+  const dlHtml = (g.download && g.download !== '#')
+    ? `<a class="gm-dl" href="${g.download}" target="_blank">⬇ Télécharger</a>`
+    : `<div class="gm-nodl">Pas de lien disponible</div>`;
+
+  gameModalBox.dataset.gameTitle = g.title;
+  gameModalBox.innerHTML = `
+    <div class="gm-cover">${coverHtml}<div class="gm-cover-shine"></div></div>
+    <div class="gm-body">
+      <div class="gm-title">${g.title}</div>
+      <div class="gm-players">${playersLabel}</div>
+      ${dlHtml}
+      <div id="gmCommunity"><div class="gm-community-loading">⏳</div></div>
+    </div>`;
+  gameModal.classList.add('open');
+  if (typeof refreshGameModal === 'function') refreshGameModal(g);
+}
+function closeGameModal() {
+  gameModal.classList.remove('open');
+  delete gameModalBox.dataset.gameTitle;
+}
+
+document.getElementById('closeModal').addEventListener('click', closeGameModal);
+gameModal.addEventListener('click', e => { if (e.target === gameModal) closeGameModal(); });
+
 /* ─── SEARCH ───────────────────────────────────────────── */
 const overlay   = document.getElementById('searchOverlay');
 const searchInp = document.getElementById('searchInput');
 const searchRes = document.getElementById('searchResults');
+
+let searchMinPlayers = 0;
+
+document.querySelectorAll('.sf-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    searchMinPlayers = parseInt(btn.dataset.min);
+    renderResults(searchInp.value.trim().toLowerCase());
+  });
+});
 
 function openSearch() {
   overlay.classList.add('open');
@@ -394,20 +523,23 @@ searchInp.addEventListener('input', () =>
 
 function renderResults(q) {
   searchRes.innerHTML = '';
-  if (!q) return;
-  const hits = GAMES.filter(g => g.title.toLowerCase().includes(q));
+  if (!q && searchMinPlayers === 0) return;
+  const hits = GAMES.filter(g => {
+    const matchTitle = !q || g.title.toLowerCase().includes(q);
+    const matchPlayers = searchMinPlayers === 0 || (g.maxPlayers || 1) >= searchMinPlayers;
+    return matchTitle && matchPlayers;
+  });
   if (!hits.length) {
     searchRes.innerHTML = '<div class="search-empty">Aucun résultat 👾</div>';
     return;
   }
   hits.forEach((g, i) => {
-    const a = document.createElement('a');
-    a.className = 's-tile';
-    a.href = g.download || '#';
-    a.style.animationDelay = (i * 30) + 'ms';
-    if (g.download && g.download !== '#') a.setAttribute('download', '');
-    a.innerHTML = `${makeCover(g)}<div class="tile-name">${g.title}</div>`;
-    searchRes.appendChild(a);
+    const div = document.createElement('div');
+    div.className = 's-tile';
+    div.style.animationDelay = (i * 30) + 'ms';
+    div.innerHTML = `${makeCover(g)}${playersBadge(g)}<div class="tile-name">${g.title}</div>`;
+    div.addEventListener('click', () => openGameModal(g));
+    searchRes.appendChild(div);
   });
 }
 

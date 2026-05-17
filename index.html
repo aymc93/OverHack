@@ -16,12 +16,13 @@
   <div id="blobs">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
   <div id="bubbles"></div>
 
   <!-- ══ SEARCH OVERLAY ══════════════════════════ -->
   <div class="search-overlay" id="searchOverlay">
-    <button class="close-search" id="closeSearch">✕</button>
+    <button class="close-btn" id="closeSearch">✕</button>
     <div class="search-box">
       <svg viewBox="0 0 24 24">
         <circle cx="11" cy="11" r="7"/>
@@ -36,7 +37,56 @@
         spellcheck="false"
       />
     </div>
+    <div class="search-filter" id="searchFilter">
+      <span class="sf-label">Joueurs :</span>
+      <div class="sf-btns">
+        <button class="sf-btn active" data-min="0">Tous</button>
+        <button class="sf-btn" data-min="2">2+</button>
+        <button class="sf-btn" data-min="4">4+</button>
+        <button class="sf-btn" data-min="8">8+</button>
+      </div>
+    </div>
     <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- ══ GAME MODAL ═════════════════════════════ -->
+  <div class="game-modal" id="gameModal">
+    <button class="close-btn" id="closeModal">✕</button>
+    <div class="game-modal-box" id="gameModalBox"></div>
+  </div>
+
+  <!-- ══ RANDOM OVERLAY ══════════════════════════ -->
+  <div class="random-overlay" id="randomOverlay">
+    <button class="close-btn" id="closeRandom">✕</button>
+    <div class="random-box">
+      <div class="random-header">
+        <span class="random-dice-icon">🎲</span>
+        <h2 class="random-title">Jeu aléatoire</h2>
+        <p class="random-sub">Filtre par joueurs puis lance la roue !</p>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label-row">
+          <span class="filter-label">Nombre de joueurs</span>
+          <span class="filter-value" id="playerCount">Tous</span>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="player-slider" id="playerSlider" min="0" max="8" value="0" step="1"/>
+          <div class="slider-ticks">
+            <span>Tous</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8+</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="random-launch" id="randomLaunch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        LANCER !
+      </button>
+
+      <div class="random-result" id="randomResult"></div>
+    </div>
   </div>
 
   <!-- ══ MAIN ════════════════════════════════════ -->
@@ -67,8 +117,8 @@
   <!-- ══ BOTTOM BAR ══════════════════════════════ -->
   <div class="bottom-bar">
 
-    <!-- MENU button -->
-    <div class="wii-btn" id="wiiBtn">MENU</div>
+    <!-- RANDOM button (remplace MENU) -->
+    <button class="wii-btn" id="wiiBtn" title="Jeu aléatoire">🎲</button>
 
     <!-- Jeu du soir -->
     <a class="jds-btn" id="jdsSoir" href="#" title="Jeu du soir">
@@ -93,6 +143,21 @@
       </svg>
     </button>
 
+    <!-- Leaderboard -->
+    <button class="bar-btn" id="leaderboardBtn" title="Classement">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+        <polyline points="18 20 18 10"/><polyline points="12 20 12 4"/><polyline points="6 20 6 14"/>
+      </svg>
+    </button>
+
+    <!-- User -->
+    <button class="bar-btn user-btn" id="userBtn" title="Mon compte">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </button>
+
     <!-- Theme toggle -->
     <button class="bar-btn" id="themeBtn" title="Changer le thème">
       <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -113,6 +178,67 @@
 
   </div>
 
+  <!-- ══ AUTH MODAL ════════════════════════════ -->
+  <div class="auth-modal" id="authModal">
+    <div class="auth-box">
+      <button class="close-btn" id="closeAuth">✕</button>
+      <div class="auth-logo">OverCrack</div>
+      <h2 class="auth-title" id="authTitle">Connexion</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="authTabLogin">Se connecter</button>
+        <button class="auth-tab" id="authTabRegister">S'inscrire</button>
+      </div>
+      <div class="auth-fields">
+        <div class="auth-field" id="authNameRow" style="display:none">
+          <input class="auth-input" id="authName" type="text" placeholder="Pseudo" maxlength="24" autocomplete="nickname"/>
+        </div>
+        <div class="auth-field">
+          <input class="auth-input" id="authEmail" type="email" placeholder="Email" autocomplete="email"/>
+        </div>
+        <div class="auth-field">
+          <input class="auth-input" id="authPass" type="password" placeholder="Mot de passe" autocomplete="current-password"/>
+        </div>
+      </div>
+      <div class="auth-error" id="authError" style="display:none"></div>
+      <button class="auth-submit" id="authSubmitBtn">Se connecter</button>
+      <div class="auth-divider"><span>ou</span></div>
+      <button class="auth-google" id="authGoogleBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        Continuer avec Google
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ PROFILE MODAL ══════════════════════════ -->
+  <div class="profile-modal" id="profileModal">
+    <button class="close-btn" id="closeProfile">✕</button>
+    <div class="profile-box" id="profileBox"></div>
+  </div>
+
+  <!-- ══ LEADERBOARD MODAL ══════════════════════ -->
+  <div class="lb-modal" id="leaderboardModal">
+    <button class="close-btn" id="closeLeaderboard">✕</button>
+    <div class="lb-box">
+      <div class="lb-header">
+        <div class="lb-header-icon">🏆</div>
+        <h2 class="lb-header-title">Classement</h2>
+        <p class="lb-header-sub">Les jeux préférés de la communauté</p>
+      </div>
+      <div class="lb-body" id="leaderboardBody"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+  <script src="firebase.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
