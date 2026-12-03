@@ -195,15 +195,15 @@ const GAMES = [
     download:   "https://drive.google.com/file/d/1I7vTcBUgpIuNmjKQ-Hr9CtGybU9qAVS8/view?usp=drive_link",
     maxPlayers: 6,
   },
-   /*
   {
-    title:      "Rayman Origins",
-    img:        "images/rayman.jpg",
-    fallback:   "🌿",
+    title:      "Finals Week",
+    img:        "images/finalsweek.jpg",
+    fallback:   "",
     color:      "#001508",
-    download:   "#",
+    download:   "https://drive.google.com/file/d/1Yd9tsjV2V7yKI3IlSTpQCIjz4jdJ92jy/view?usp=sharing",
     maxPlayers: 4,
   },
+    /*
   {
     title:      "Pikmin 2",
     img:        "images/pikmin2.jpg",
